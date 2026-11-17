@@ -1,0 +1,12 @@
+{
+  "name": "PDA Notification Sounds",
+  "version": "1.0.0",
+  "zip": "PDA_Notification_Sounds_by_Expand_{version}",
+  "versionFiles": [
+    "src/README_EN.txt",
+    "src/README_RU.txt",
+    "src/gamedata/scripts/zzz_pda_notif_sounds.script",
+    "src/gamedata/configs/text/eng/ui_st_pda_notif_sounds_mcm.xml",
+    "src/gamedata/configs/text/rus/ui_st_pda_notif_sounds_mcm.xml"
+  ]
+}
