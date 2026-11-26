@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Notification Sounds 1.0.0 by Expand -->
+<!-- PDA Notification Sounds 1.0.2 by Expand -->
 <string_table>
 	<string id="ui_mcm_menu_pda_notif_sounds">
 		<text>PDA Notification Sounds</text>
@@ -32,7 +32,7 @@
 		<text>Master switch. Off = every PDA sound plays as without this mod.</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_custom_info">
-		<text>Own sounds: put .ogg files (Ogg Vorbis, mono) at gamedata\sounds\pda_notif_sounds\custom_1.ogg ... custom_4.ogg, then pick Custom 1-4 for any notification. If a file is missing, the game's own sound plays.</text>
+		<text>Own sounds: put .ogg files (Ogg Vorbis, mono) at gamedata\sounds\pda_notif_sounds\custom_1.ogg ... custom_15.ogg, then pick Custom 1-15 for any notification. If a file is missing, the game's own sound plays.</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_pdans_general_debug">
 		<text>Debug log</text>
@@ -56,7 +56,7 @@
 		<text>Sound</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_snd_desc">
-		<text>Sound of this notification. Default = the sound the game plays now (including sounds replaced by other mods). Off = silent. Custom 1-4 = your own files, see the General page.</text>
+		<text>Sound of this notification. Default = the sound the game plays now (including sounds replaced by other mods). Off = silent. Custom 1-15 = your own files, see the General page.</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_test">
 		<text>Play sample</text>
@@ -222,5 +222,38 @@
 	</string>
 	<string id="ui_mcm_lst_pdans_custom_4">
 		<text>Custom 4</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_5">
+		<text>Custom 5</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_6">
+		<text>Custom 6</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_7">
+		<text>Custom 7</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_8">
+		<text>Custom 8</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_9">
+		<text>Custom 9</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_10">
+		<text>Custom 10</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_11">
+		<text>Custom 11</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_12">
+		<text>Custom 12</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_13">
+		<text>Custom 13</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_14">
+		<text>Custom 14</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_15">
+		<text>Custom 15</text>
 	</string>
 </string_table>

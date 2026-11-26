@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Notification Sounds 1.0.0 by Expand -->
+<!-- PDA Notification Sounds 1.0.2 by Expand -->
 <string_table>
 	<string id="ui_mcm_menu_pda_notif_sounds">
 		<text>Звуки уведомлений КПК</text>
@@ -32,7 +32,7 @@
 		<text>Главный переключатель. Выкл. = все звуки КПК играют как без этого мода.</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_custom_info">
-		<text>Свои звуки: положите файлы .ogg (Ogg Vorbis, моно) в gamedata\sounds\pda_notif_sounds\custom_1.ogg ... custom_4.ogg и выберите "Свой 1-4" для нужного уведомления. Если файла нет, играет звук игры.</text>
+		<text>Свои звуки: положите файлы .ogg (Ogg Vorbis, моно) в gamedata\sounds\pda_notif_sounds\custom_1.ogg ... custom_15.ogg и выберите "Свой 1-15" для нужного уведомления. Если файла нет, играет звук игры.</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_pdans_general_debug">
 		<text>Отладочный лог</text>
@@ -56,7 +56,7 @@
 		<text>Звук</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_snd_desc">
-		<text>Звук этого уведомления. По умолчанию = звук, который играет сейчас (вместе с заменами из других модов). Выкл. = тишина. Свой 1-4 = ваши файлы, см. страницу "Общие".</text>
+		<text>Звук этого уведомления. По умолчанию = звук, который играет сейчас (вместе с заменами из других модов). Выкл. = тишина. Свой 1-15 = ваши файлы, см. страницу "Общие".</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_test">
 		<text>Прослушать</text>
@@ -222,5 +222,38 @@
 	</string>
 	<string id="ui_mcm_lst_pdans_custom_4">
 		<text>Свой 4</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_5">
+		<text>Свой 5</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_6">
+		<text>Свой 6</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_7">
+		<text>Свой 7</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_8">
+		<text>Свой 8</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_9">
+		<text>Свой 9</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_10">
+		<text>Свой 10</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_11">
+		<text>Свой 11</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_12">
+		<text>Свой 12</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_13">
+		<text>Свой 13</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_14">
+		<text>Свой 14</text>
+	</string>
+	<string id="ui_mcm_lst_pdans_custom_15">
+		<text>Свой 15</text>
 	</string>
 </string_table>

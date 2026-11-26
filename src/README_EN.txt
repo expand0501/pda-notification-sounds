@@ -1,4 +1,4 @@
-PDA Notification Sounds 1.0.0 by Expand
+PDA Notification Sounds 1.0.2 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 WHAT IT DOES
@@ -12,7 +12,7 @@ device beeps, other PDA sounds from mods.
 
 SETTINGS (MCM -> PDA Notification Sounds)
 - General: master switch, debug log.
-- Per type: Sound (Default, Off, one of 11 PDA sounds of the game, Custom 1-4)
+- Per type: Sound (Default, Off, one of 11 PDA sounds of the game, Custom 1-15)
   and Volume (0-150 %, 100 = unchanged), and a "Play sample" button that plays
   the sound with the values on screen, before you apply them.
 Changes apply at once. Everything is "Default, 100 %" at first, so the game sounds
@@ -20,8 +20,8 @@ as before until you change something. Works without MCM too (then nothing change
 
 YOUR OWN SOUNDS
 Put .ogg files (Ogg Vorbis, mono) here:
-  gamedata\sounds\pda_notif_sounds\custom_1.ogg ... custom_4.ogg
-(with MO2: inside this mod's folder or a new mod), then pick "Custom 1-4" in MCM.
+  gamedata\sounds\pda_notif_sounds\custom_1.ogg ... custom_15.ogg
+(with MO2: inside this mod's folder or a new mod), then pick "Custom 1-15" in MCM.
 If a file is missing, the game's own sound plays and one line goes to the log.
 
 COMPATIBILITY
@@ -32,8 +32,13 @@ COMPATIBILITY
   "Default" and to the built-in sound choices.
 - A few mod sounds are played in a way this mod can't catch (e.g. the artefact
   cash-back message); they stay unchanged.
+- Revival System by Expand (optional): while it hides the PDA news, this mod
+  plays no PDA sounds either.
 - Safe to install or remove in the middle of a playthrough (no save data).
 
 VERSION HISTORY
+1.0.2 - 15 slots for your own sounds (Custom 1-15) instead of 4.
+1.0.1 - PDA sounds stay silent while Revival System by Expand hides the news
+        (player knocked down, "Hide news after waking").
 1.0.0 - first public release (same features as the 0.1.0 test build).
 0.1.0 - first version.

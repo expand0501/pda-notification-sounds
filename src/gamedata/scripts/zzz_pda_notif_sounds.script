@@ -1,5 +1,5 @@
 --[[
-	PDA Notification Sounds 1.0.0 by Expand
+	PDA Notification Sounds 1.0.2 by Expand
 	Choose, mute or change the volume of the sound of each type of PDA notification (MCM).
 
 	How it works
@@ -15,6 +15,8 @@
 	  Fixes and Tweaks") both play nothing for an unknown key.
 	- utils_obj.play_sound is wrapped for paths under device\pda\ (map discoveries, RF receiver, Black Market...).
 	- "Default" at 100 % calls the original function, so the game sounds exactly as without this mod.
+	- Revival System by Expand (optional, detected at runtime): while its pda_muted() is true (player down, news
+	  hidden), every sound this mod would play stays silent.
 	- Event-driven only: no per-frame work. The xr_sound wrapper returns at its first check for NPC sounds.
 --]]
 
@@ -26,7 +28,7 @@ local THEME_VOL  = 0.8   -- sound_theme.actor_sound plays PDA themes at this vol
 local VOL_MAX    = 150   -- [%] MCM slider maximum
 local PDA_PREFIX = "device\\pda\\"
 
-local type, pairs, tostring, tonumber, printf = type, pairs, tostring, tonumber, printf
+local type, pairs, tostring, tonumber, printf, rawget = type, pairs, tostring, tonumber, printf, rawget
 local random = math.random
 local time_global = time_global
 local AC_ID = AC_ID  -- actor id (0), defined in _g.script
@@ -72,6 +74,17 @@ local SOUND_CHOICES = {
 	{ "custom_2",  "pda_notif_sounds\\custom_2" },
 	{ "custom_3",  "pda_notif_sounds\\custom_3" },
 	{ "custom_4",  "pda_notif_sounds\\custom_4" },
+	{ "custom_5",  "pda_notif_sounds\\custom_5" },
+	{ "custom_6",  "pda_notif_sounds\\custom_6" },
+	{ "custom_7",  "pda_notif_sounds\\custom_7" },
+	{ "custom_8",  "pda_notif_sounds\\custom_8" },
+	{ "custom_9",  "pda_notif_sounds\\custom_9" },
+	{ "custom_10", "pda_notif_sounds\\custom_10" },
+	{ "custom_11", "pda_notif_sounds\\custom_11" },
+	{ "custom_12", "pda_notif_sounds\\custom_12" },
+	{ "custom_13", "pda_notif_sounds\\custom_13" },
+	{ "custom_14", "pda_notif_sounds\\custom_14" },
+	{ "custom_15", "pda_notif_sounds\\custom_15" },
 }
 
 function get_categories()
@@ -267,8 +280,22 @@ local function play_file(path, vol)
 	cur_snd = snd
 end
 
+-- Revival System by Expand (optional, 0.6.11+): true while it hides the PDA news (player down, its "Hide news after
+-- waking" time). It mutes the vanilla PDA sound calls itself; our own sound_objects and our direct calls of the
+-- original functions (Zone news, any wrapper order) must ask. Looked up when a sound is about to play (event-driven,
+-- one table lookup when the mod is missing), so load order and a mid-playthrough install don't matter.
+local function revival_muted()
+	local rs = rawget(_G, "aaa_revival_system")
+	local f = type(rs) == "table" and rs.pda_muted
+	return type(f) == "function" and f() and true or false
+end
+
 -- Play the PDA sound theme `theme` by the setting of category `cat`
 local function play_theme(cat, theme, faction, point)
+	if revival_muted() then
+		dbg("%s: %s muted by Revival System", tostring(cat), tostring(theme))
+		return
+	end
 	local c = cfg[cat]
 	if not c or c.pass then
 		dbg("%s: %s (default)", tostring(cat), tostring(theme))
@@ -288,6 +315,10 @@ end
 
 -- Play the sound file `path` (utils_obj.play_sound) by the setting of category `cat`
 local function play_path(cat, path, vol, ...)
+	if revival_muted() then
+		dbg("%s: %s muted by Revival System", tostring(cat), path)
+		return
+	end
 	local c = cfg[cat]
 	if not c or c.pass then
 		dbg("%s: %s (default)", tostring(cat), path)

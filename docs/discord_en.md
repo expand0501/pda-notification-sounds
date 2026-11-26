@@ -7,7 +7,7 @@ Pick the sound of each type of PDA notification, turn it off or change its volum
   - tips, rank and reputation, achievements, stash coordinates
   - Zone news: news and gossip, NPC messages (companions, task givers, guides), SOS and faction reports, random news, network lost / back
   - map discoveries, receiver and device beeps (Black Market RF receiver...), other PDA sounds from mods
-- **Sound**: Default, Off (silent), 11 PDA sounds of the game, or **4 slots for your own `.ogg` files** (`gamedata\sounds\pda_notif_sounds\custom_1.ogg` ... `custom_4.ogg`)
+- **Sound**: Default, Off (silent), 11 PDA sounds of the game, or **15 slots for your own `.ogg` files** (`gamedata\sounds\pda_notif_sounds\custom_1.ogg` ... `custom_15.ogg`)
 - **Volume** 0-150 % per type
 - **"Play sample"** button for every type: hear your choice before you apply it
 - Default settings sound exactly like the game without the mod

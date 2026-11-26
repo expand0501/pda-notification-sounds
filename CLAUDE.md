@@ -1,6 +1,6 @@
 # PDA Notification Sounds by Expand
 
-Goal: for each type of PDA notification, choose the sound (game sounds, 4 custom slots), mute it, or change its
+Goal: for each type of PDA notification, choose the sound (game sounds, 15 custom slots), mute it, or change its
 volume in MCM. The notification text is untouched. Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (cp1251).
 
 ## Files
@@ -84,4 +84,18 @@ In `mod.json`, both readme titles + history, script header, both MCM text files 
   task giver), map discovery, RF receiver; delayed news sound plays with the news; custom slot with and without the
   file (one log line, fallback); volume 50/150; master switch off; "Play sample" in the main menu and in the pause
   menu, with changed but not applied values; MCM test list from skill gamma-mcm; no `[PDANotifSounds]` errors.
+- 1.0.1 (2026-11-21, never released alone; shipped with 1.0.2): `revival_muted()` at the top of `play_theme` / `play_path`
+  (rawget `aaa_revival_system.pda_muted`, Revival System 0.6.11+, optional): our sound_objects, the delayed Zone news
+  sounds and our direct calls of the originals stay silent while Revival hides the news (its own wrappers only
+  catch calls that reach them). The MCM preview is not muted (explicit button press).
 - Possible next step: per-category hiding of the notification itself (`on_news_received`).
+- 2026-11-26: in-game test suite written (`run.ps1 -Suite pns`, plan and scenario list: `tests.md`), tests the installed
+  1.0.1 unchanged through upvalues. First run 2026-11-26 (run automatically, not "tested by Expand"; profile `Claude Test`,
+  save `claude_test`, installed 1.0.1): `reports\autotest-20261126-204616.txt` (basics) + `-204742.txt` (all 12): 11 PASS,
+  `live` FAIL = runner bug (**verified**: in pass mode the mod calls the original, whose own `sound_object` the runner counted;
+  the mod's code returns before `play_file`, so no double sound). Runner fixed (counts only sound objects created by the
+  mod's functions); `basics` needed `get_sound_choices` as an upvalue root. No mod bug found. Rerun `live` to confirm.
+- 1.0.2 (2026-11-26, Expand confirmed tested in game 2026-11-26; pushed, tag v1.0.2): custom slots 4 -> 15 (Expand, 2026-11-26): `SOUND_CHOICES`
+  `custom_1..15`, eng/rus `ui_mcm_lst_pdans_custom_N`, "1-15" in MCM info/hint, readmes, README.md, Discord texts. The
+  test runner copy (`CUSTOM_SLOTS = 15`) matches it, so `basics` fails against the installed 1.0.1 until the new build
+  is installed. Per-path `getFS():exist` check is lazy (first use), so more slots cost nothing at load.

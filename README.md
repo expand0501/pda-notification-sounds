@@ -9,7 +9,7 @@ its volume in MCM. The notifications themselves are not changed.
 - 17 notification types: tasks (new, completed, failed, updated), story radio messages, tips, rank and reputation,
   achievements, stash coordinates, Zone news (news, NPC messages, SOS and faction reports, random news, network lost / back),
   map discoveries, receiver and device beeps, other PDA sounds from mods.
-- Per type: sound (default, off, 11 PDA sounds of the game, 4 slots for your own `.ogg` files) and volume (0-150 %),
+- Per type: sound (default, off, 11 PDA sounds of the game, 15 slots for your own `.ogg` files) and volume (0-150 %),
   with a "Play sample" button to hear it before applying.
 - Default settings sound exactly like the game without the mod. Changes apply at once.
 - Replaces no game or GAMMA files. Safe to add or remove mid-playthrough.
@@ -36,7 +36,7 @@ Expand. License: CC BY-NC-SA 4.0.
 - 17 типов уведомлений: задания (новое, выполнено, провалено, обновлено), сюжетные радиосообщения, подсказки,
   ранг и репутация, достижения, координаты тайника, новости Зоны (новости, сообщения от NPC, SOS и сводки группировок, случайные
   новости, сеть пропала / вернулась), открытия на карте, сигналы приёмника и устройств, прочие звуки КПК из модов.
-- Для каждого типа: звук (по умолчанию, выкл., 11 звуков КПК игры, 4 слота для своих файлов `.ogg`) и громкость
+- Для каждого типа: звук (по умолчанию, выкл., 11 звуков КПК игры, 15 слотов для своих файлов `.ogg`) и громкость
   (0-150 %),
   с кнопкой "Прослушать", чтобы услышать звук до применения.
 - Настройки по умолчанию звучат точно как игра без мода. Изменения применяются сразу.
