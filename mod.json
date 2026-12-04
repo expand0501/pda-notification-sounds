@@ -1,6 +1,6 @@
 {
   "name": "PDA Notification Sounds",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "zip": "PDA_Notification_Sounds_by_Expand_{version}",
   "versionFiles": [
     "src/README_EN.txt",

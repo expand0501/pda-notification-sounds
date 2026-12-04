@@ -1,5 +1,6 @@
 # Changelog - PDA Notification Sounds by Expand
 
+- 1.0.3: Delayed news uses the master switch at playback. Customized themes share the game's actor sound slot and cooldown. The Other PDA sounds hint now names defense chatter.
 - 1.0.2: 15 slots for your own sounds (`custom_1.ogg` ... `custom_15.ogg`, MCM "Custom 1-15") instead of 4.
 - 1.0.1: PDA sounds played by this mod (custom choices, changed volume, Zone news) stay silent while Revival
   System by Expand hides the news (player knocked down, its "Hide news after waking" time). Detected at runtime

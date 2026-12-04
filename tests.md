@@ -1,5 +1,17 @@
 # PDA Notification Sounds: in-game test suite
 
+## 1.0.3 regression plan
+
+- Queue a Zone news theme with its category muted, then apply Enable Off (MCM) before it is due. The original
+  theme must reach the stock player exactly once. With Enable On, the same mute must suppress that call. A timer
+  that never fires is inconclusive.
+- In a quiet save, use the public `xr_sound.set_sound_play` path to try a stock theme followed by a customized
+  theme, then reverse the order. The actor slot must retain its first sound object until completion. Repeat a
+  customized theme during its stock cooldown and verify the actor slot stays empty. If background audio already
+  owns the slot, retry once it clears. Verify replacement and volume on the sound object the stock player starts.
+- In MCM, read the Other PDA sounds hint in English and Russian. Listen to replacement audio and check the
+  relative volume by ear.
+
 Runner: `tools\autotest\mod\gamedata\scripts\zzz_claude_autotest_pns.script` (flag `-claudepns=`, log
 `claude_autotest_pns.log`, tag `[claude_autotest_pns]`). Suite `pns` in `tools\autotest\run.ps1`. Development tool, never shipped.
 

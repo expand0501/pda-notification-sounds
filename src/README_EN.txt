@@ -1,4 +1,4 @@
-PDA Notification Sounds 1.0.2 by Expand
+PDA Notification Sounds 1.0.3 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 WHAT IT DOES
@@ -37,6 +37,8 @@ COMPATIBILITY
 - Safe to install or remove in the middle of a playthrough (no save data).
 
 VERSION HISTORY
+1.0.3 - Delayed news respects the master switch. Customized PDA themes use the
+        stock sound slot and cooldown. The Other PDA sounds hint names defense chatter.
 1.0.2 - 15 slots for your own sounds (Custom 1-15) instead of 4.
 1.0.1 - PDA sounds stay silent while Revival System by Expand hides the news
         (player knocked down, "Hide news after waking").

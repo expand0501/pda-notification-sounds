@@ -52,11 +52,14 @@ In `mod.json`, both readme titles + history, script header, both MCM text files 
   game object as `sender` (tasks_guide guide messages).
 - dynamic_news_helper wrapper: known sound key -> call the original with `MARKER` as sound (= no sound), then play
   `play_theme(cat, theme)` when it returned true, delayed by `timeout` seconds (TimeEvents `zzz_pda_notif_sounds`,
-  `snd_<n>`, removed on `actor_on_net_destroy`). This also skips the sound for news the helper cancelled
+  `snd_<n>`, removed on `actor_on_net_destroy`). Playback uses the current master switch and category settings.
+  This also skips the sound for news the helper cancelled
   (425's dead-sender check), unlike vanilla which plays it before the icon check.
-- "default" at 100 % calls the original function (exact vanilla behavior, incl. other mods' replaced .ogg files such
-  as `pda_vibrate`). Otherwise we play a `sound_object` 2D at `0.8 * vol` (themes) or `vol * %` (paths); one of our
-  sounds at a time (skip while the previous one plays, like vanilla). Missing files (custom slots) are checked with
+- "default" at 100 % calls the original function (incl. other mods' replaced .ogg files such as `pda_vibrate`).
+  Customized themes also use the stock actor slot and cooldown. A replacement uses a temporary file list with the
+  same selection indices, restored even on a Lua error. Volume is applied only to a newly started theme object.
+  Customized raw device paths still use their own 2D `sound_object` and skip while the previous one plays.
+  Missing files (custom slots) are checked with
   `getFS():exist` once per path, logged once, and fall back to the game's sound.
 
 ## Other mods touching the same functions (checked 2026-11-17)
@@ -76,6 +79,9 @@ In `mod.json`, both readme titles + history, script header, both MCM text files 
 - `dev2` (0.9.6): no change in this area (no new overrides of these scripts).
 
 ## Open items
+- 1.0.3 (2026-12-05, local build): delayed news reads the master switch when it plays, customized themes use the
+  stock actor sound slot and cooldown, and the bilingual Other PDA sounds hint names Barrier and Pump Station
+  chatter. Regression scenarios are in `tests.md`. In-game validation pending in MO2 profile `Claude Test`.
 - 0.1.0 (2026-11-17): first version (prototype build), with NPC messages category and preview buttons.
 - 1.0.0 (2026-11-17): Expand tested 0.1.0 in game ("all fine"); released unchanged as 1.0.0. Public repo
   `expand0501/pda-notification-sounds`, GitHub Release v1.0.0. Discord texts: `docs\discord_en.md`, `docs\discord_ru.md`.

@@ -1,5 +1,5 @@
 --[[
-	PDA Notification Sounds 1.0.2 by Expand
+	PDA Notification Sounds 1.0.3 by Expand
 	Choose, mute or change the volume of the sound of each type of PDA notification (MCM).
 
 	How it works
@@ -290,27 +290,53 @@ local function revival_muted()
 	return type(f) == "function" and f() and true or false
 end
 
+local function restore_theme_files(t, files, ok, ...)
+	t.sound = files
+	if not ok then error((...), 0) end
+	return ...
+end
+
+local function play_stock_theme(t, path, ...)
+	if not path then return orig_set_sound_play(AC_ID, ...) end
+	-- Keep the stock selection indices, actor slot and completion callback. The replacement is only
+	-- visible during this synchronous call, including when an upstream wrapper throws a Lua error.
+	local files = t.sound
+	local replacement = {}
+	for i = 1, #files do replacement[i] = path end
+	t.sound = replacement
+	return restore_theme_files(t, files, pcall(orig_set_sound_play, AC_ID, ...))
+end
+
+local function apply_theme_volume(t, previous, vol, ...)
+	local snd = t.snd_obj
+	if snd and snd ~= previous then snd.volume = vol end
+	return ...
+end
+
 -- Play the PDA sound theme `theme` by the setting of category `cat`
-local function play_theme(cat, theme, faction, point)
+local function play_theme(cat, theme, ...)
 	if revival_muted() then
 		dbg("%s: %s muted by Revival System", tostring(cat), tostring(theme))
 		return
 	end
 	local c = cfg[cat]
-	if not c or c.pass then
+	if not enabled or not c or c.pass then
 		dbg("%s: %s (default)", tostring(cat), tostring(theme))
-		return orig_set_sound_play(AC_ID, theme, faction, point)
+		return orig_set_sound_play(AC_ID, theme, ...)
 	end
 	if c.snd == "off" or c.vol <= 0 then
 		dbg("%s: %s muted", cat, tostring(theme))
 		return
 	end
-	local path = c.snd ~= "default" and resolve_file(CHOICE_PATH[c.snd]) or theme_file(theme)
-	dbg("%s: %s -> %s at %s%%", cat, tostring(theme), tostring(path), tostring(c.vol))
-	if not path then
-		return orig_set_sound_play(AC_ID, theme, faction, point)
+	local st = sound_theme
+	local t = st and st.theme and st.theme[theme]
+	if not (t and t.class_id == "actor_sound" and type(t.sound) == "table" and #t.sound > 0) then
+		return orig_set_sound_play(AC_ID, theme, ...)
 	end
-	play_file(path, THEME_VOL * c.vol / 100)
+	local path = c.snd ~= "default" and resolve_file(CHOICE_PATH[c.snd]) or nil
+	dbg("%s: %s -> %s at %s%%", cat, theme, path or "default", tostring(c.vol))
+	local previous = t.snd_obj
+	return apply_theme_volume(t, previous, THEME_VOL * c.vol / 100, play_stock_theme(t, path, theme, ...))
 end
 
 -- Play the sound file `path` (utils_obj.play_sound) by the setting of category `cat`
@@ -402,13 +428,13 @@ end
 --------------------------------------------------------------------------------
 -- Wrappers
 --------------------------------------------------------------------------------
-local function w_set_sound_play(npc_id, sound, faction, point, ...)
+local function w_set_sound_play(npc_id, sound, ...)
 	if npc_id ~= AC_ID or not enabled or not THEME_CAT[sound] then
-		return orig_set_sound_play(npc_id, sound, faction, point, ...)
+		return orig_set_sound_play(npc_id, sound, ...)
 	end
 	if not settings_loaded then load_settings() end
 	local cat = (ctx and ctx_time == time_global()) and ctx or THEME_CAT[sound]
-	return play_theme(cat, sound, faction, point)
+	return play_theme(cat, sound, ...)
 end
 
 local path_cat = {} -- path -> category or false

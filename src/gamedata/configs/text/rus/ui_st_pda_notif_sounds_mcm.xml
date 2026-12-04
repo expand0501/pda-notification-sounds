@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Notification Sounds 1.0.2 by Expand -->
+<!-- PDA Notification Sounds 1.0.3 by Expand -->
 <string_table>
 	<string id="ui_mcm_menu_pda_notif_sounds">
 		<text>Звуки уведомлений КПК</text>
@@ -170,7 +170,7 @@
 		<text>Прочие звуки КПК</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_cat_other_desc">
-		<text>Звуки КПК из модов, не попавшие в списки выше (новый уровень навыка, находки ZCP, переключение HUD...).</text>
+		<text>Звуки КПК из модов, не попавшие в списки выше (новый уровень навыка, находки ZCP, переключение HUD...). Сюда же относятся переговоры при обороне Барьера и насосной станции.</text>
 	</string>
 	<string id="ui_mcm_lst_pdans_default">
 		<text>По умолчанию</text>

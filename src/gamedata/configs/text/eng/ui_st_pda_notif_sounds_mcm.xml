@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Notification Sounds 1.0.2 by Expand -->
+<!-- PDA Notification Sounds 1.0.3 by Expand -->
 <string_table>
 	<string id="ui_mcm_menu_pda_notif_sounds">
 		<text>PDA Notification Sounds</text>
@@ -170,7 +170,7 @@
 		<text>Other PDA sounds</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_cat_other_desc">
-		<text>PDA sounds of mods not listed above (skill level-ups, ZCP loot messages, HUD toggles...).</text>
+		<text>PDA sounds of mods not listed above (skill level-ups, ZCP loot messages, HUD toggles...). This also controls Barrier and Pump Station defense chatter.</text>
 	</string>
 	<string id="ui_mcm_lst_pdans_default">
 		<text>Default</text>
